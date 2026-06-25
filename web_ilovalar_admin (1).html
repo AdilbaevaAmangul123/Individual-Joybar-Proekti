@@ -1,0 +1,954 @@
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:sans-serif;background:#f5f5f5;}
+
+/* Login Modal / Ayna stili */
+.auth-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:9999;}
+.auth-box{background:#fff;padding:24px;border-radius:10px;width:90%;max-width:360px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+.auth-box h2{font-size:18px;color:#e63946;margin-bottom:6px;font-weight:700;}
+.auth-box p{font-size:11px;color:#666;margin-bottom:16px;}
+.auth-box .err-msg{color:#e63946;font-size:11px;margin-bottom:8px;font-weight:700;display:none;}
+
+.promo{background:#ffd60a;text-align:center;padding:6px;font-size:12px;font-weight:700;color:#7a5c00;}
+.header{background:#e63946;}
+.header-top{background:#c1121f;padding:5px 14px;display:flex;justify-content:space-between;}
+.header-top span{color:#fff;font-size:11px;}
+.header-main{padding:10px 14px;display:flex;align-items:center;gap:10px;}
+.logo{color:#fff;font-size:20px;font-weight:700;white-space:nowrap;}
+.logo b{color:#ffd60a;font-weight:700;}
+.search-bar{flex:1;display:flex;background:#fff;border-radius:6px;overflow:hidden;}
+.search-bar input{flex:1;border:none;padding:8px 10px;font-size:13px;outline:none;color:#222;}
+.search-bar button{background:#ffd60a;border:none;padding:8px 12px;cursor:pointer;font-size:13px;font-weight:700;color:#222;}
+.hicons{display:flex;gap:6px;}
+.hbtn{background:none;border:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;font-size:10px;gap:2px;padding:4px;}
+.hbtn i{font-size:20px;}
+.cbadge{background:#ffd60a;color:#7a5c00;font-size:9px;font-weight:700;border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center;margin-left:2px;}
+.nav{background:#c1121f;display:flex;overflow-x:auto;}
+.nb{color:#fff;background:none;border:none;padding:8px 12px;font-size:11px;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;}
+.nb.on{border-bottom:2px solid #ffd60a;font-weight:700;}
+.nb:hover{background:rgba(255,255,255,0.15);}
+.pg{display:none;padding:12px 14px;}
+.pg.on{display:block;}
+.stitle{font-size:14px;font-weight:700;color:#222;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.stitle em{color:#e63946;font-style:normal;}
+.banner{border-radius:10px;background:#e63946;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.banner h2{color:#fff;font-size:18px;font-weight:700;margin-bottom:4px;}
+.banner p{color:rgba(255,255,255,0.85);font-size:11px;margin-bottom:10px;}
+.bnr-btn{background:#ffd60a;color:#222;border:none;padding:7px 18px;border-radius:6px;font-weight:700;font-size:12px;cursor:pointer;}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px;margin-bottom:14px;}
+.ccat{background:#fff;border-radius:8px;padding:10px 5px;text-align:center;cursor:pointer;border:1.5px solid #eee;}
+.ccat:hover{border-color:#e63946;}
+.ccat i{font-size:22px;color:#e63946;display:block;margin-bottom:3px;}
+.ccat p{font-size:10px;color:#333;line-height:1.2;}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px;}
+.pcard{background:#fff;border-radius:8px;overflow:hidden;border:1px solid #eee;cursor:pointer;}
+.pcard:hover{box-shadow:0 2px 10px rgba(0,0,0,0.08);}
+.pimg{background:#f8f8f8;height:90px;display:flex;align-items:center;justify-content:center;font-size:40px;}
+.pinf{padding:7px 8px;}
+.pinf p{font-size:11px;color:#333;margin-bottom:3px;line-height:1.3;}
+.pprice{font-size:13px;font-weight:700;color:#e63946;}
+.pold{font-size:10px;color:#aaa;text-decoration:line-through;margin-left:4px;}
+.padd{width:100%;background:#e63946;color:#fff;border:none;padding:5px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;margin-top:5px;}
+.pbadge{background:#ffd60a;color:#7a5c00;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;display:inline-block;margin-bottom:2px;}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px;}
+.feat{background:#fff;border-radius:8px;padding:12px;text-align:center;border:1px solid #eee;}
+.feat i{font-size:24px;color:#e63946;}
+.feat p{font-size:11px;color:#333;margin-top:4px;font-weight:700;}
+.feat small{font-size:10px;color:#888;}
+.backbtn{background:#e63946;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;margin-bottom:10px;}
+
+.aksiya-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:14px;}
+.acard{background:#fff;border-radius:8px;border:1.5px solid #eee;overflow:hidden;}
+.atop{background:#e63946;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;}
+.atop span{color:#fff;font-size:10px;font-weight:700;}
+.atimer{background:#ffd60a;color:#7a5c00;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;}
+.abody{padding:8px 10px;}
+.aemoji{font-size:32px;text-align:center;margin:5px 0;}
+.aname{font-size:11px;color:#333;margin-bottom:3px;}
+.aprice{display:flex;align-items:center;gap:5px;}
+.anew{font-size:13px;font-weight:700;color:#e63946;}
+.aold{font-size:10px;color:#aaa;text-decoration:line-through;}
+.apct{background:#e63946;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;}
+.abtn{width:100%;background:#e63946;color:#fff;border:none;padding:5px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px;}
+
+.revlist{display:flex;flex-direction:column;gap:8px;}
+.rcard{background:#fff;border-radius:8px;border:1px solid #eee;padding:10px;}
+.rheader{display:flex;gap:8px;margin-bottom:6px;}
+.remoji{font-size:30px;}
+.rinfo{flex:1;}
+.rname{font-size:12px;font-weight:700;color:#222;}
+.rprice{font-size:11px;color:#e63946;font-weight:700;}
+.stars{display:flex;gap:1px;margin:3px 0;}
+.star{font-size:16px;cursor:pointer;color:#ddd;}
+.star.on{color:#ffd60a;}
+.clist{margin-top:4px;}
+.citem{font-size:10px;color:#555;padding:3px 0;border-top:0.5px solid #f0f0f0;}
+.citem strong{color:#e63946;}
+.cinrow{display:flex;gap:5px;margin-top:5px;}
+.cinrow input{flex:1;border:1px solid #ddd;border-radius:5px;padding:5px 8px;font-size:11px;outline:none;}
+.cinrow button{background:#e63946;color:#fff;border:none;border-radius:5px;padding:5px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+
+.tform{background:#fff;border-radius:8px;border:1px solid #eee;padding:12px;margin-bottom:12px;}
+.tinrow{display:flex;gap:7px;margin-bottom:7px;}
+.tinrow input{flex:1;border:1px solid #ddd;border-radius:6px;padding:7px 10px;font-size:12px;outline:none;}
+.tinrow button{background:#e63946;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer;}
+.tsteps{display:flex;flex-direction:column;}
+.tstep{display:flex;gap:8px;padding:6px 0;}
+.tdot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.tdot.done{background:#22c55e;color:#fff;}
+.tdot.cur{background:#e63946;color:#fff;}
+.tdot.wait{background:#eee;color:#aaa;}
+.tline{width:2px;height:16px;margin-left:11px;}
+.tline.done{background:#22c55e;}
+.tline.wait{background:#eee;}
+.tlabel{font-size:12px;font-weight:700;}
+.tlabel.done,.tlabel.cur{color:#222;}
+.tlabel.wait{color:#aaa;}
+.tsub{font-size:10px;color:#888;}
+
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-bottom:12px;}
+.rescard{background:#fff;border-radius:8px;border:1px solid #eee;overflow:hidden;cursor:pointer;}
+.rescard:hover{border-color:#e63946;}
+.resimg{font-size:44px;text-align:center;padding:12px;background:#fff8f8;}
+.resinf{padding:7px 9px;}
+.resname{font-size:11px;font-weight:700;color:#222;margin-bottom:2px;}
+.resmeta{font-size:10px;color:#888;}
+.resdet{background:#fff;border-radius:8px;border:1px solid #eee;padding:12px;}
+.restitle{font-size:15px;font-weight:700;color:#222;margin-bottom:6px;}
+.ingrow{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:0.5px solid #f0f0f0;font-size:11px;color:#333;}
+/* ===== ADMIN PANEL ===== */
+.admin-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:10000;display:none;overflow-y:auto;}
+.admin-overlay.show{display:block;}
+.admin-wrap{max-width:800px;margin:20px auto;padding:0 12px 40px;}
+.admin-header{background:#1a1a2e;color:#fff;border-radius:10px 10px 0 0;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;}
+.admin-header h2{font-size:18px;font-weight:700;color:#ffd60a;}
+.admin-close{background:#e63946;color:#fff;border:none;border-radius:6px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;}
+.admin-login{background:#fff;border-radius:0 0 10px 10px;padding:24px;text-align:center;}
+.admin-body{background:#f0f0f0;border-radius:0 0 10px 10px;padding:14px;}
+.admin-tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;}
+.atab{background:#fff;border:none;border-radius:6px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;color:#555;}
+.atab.on{background:#e63946;color:#fff;}
+.abox{background:#fff;border-radius:8px;padding:14px;margin-bottom:10px;border:1px solid #eee;}
+.abox h3{font-size:13px;font-weight:700;color:#222;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #eee;}
+.arow{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap;}
+.arow label{font-size:11px;color:#555;font-weight:700;min-width:120px;}
+.arow input,.arow select{border:1px solid #ddd;border-radius:5px;padding:6px 9px;font-size:12px;outline:none;flex:1;min-width:120px;}
+.arow input:focus{border-color:#e63946;}
+.asave{background:#22c55e;color:#fff;border:none;border-radius:6px;padding:7px 18px;font-size:12px;font-weight:700;cursor:pointer;margin-top:4px;}
+.adel{background:#e63946;color:#fff;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+.aedit{background:#ffd60a;color:#222;border:none;border-radius:5px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;}
+.astatus{border:none;border-radius:4px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;}
+.astatus.s1{background:#eee;color:#555;}
+.astatus.s2{background:#ffd60a;color:#7a5c00;}
+.astatus.s3{background:#3b82f6;color:#fff;}
+.astatus.s4{background:#22c55e;color:#fff;}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;}
+.stat-card{background:#fff;border-radius:8px;padding:14px;text-align:center;border:1px solid #eee;}
+.stat-card .num{font-size:22px;font-weight:700;color:#e63946;}
+.stat-card .lbl{font-size:11px;color:#888;margin-top:2px;}
+.order-table{width:100%;border-collapse:collapse;font-size:11px;}
+.order-table th{background:#f5f5f5;padding:7px 6px;text-align:left;font-size:10px;color:#555;border-bottom:1px solid #eee;}
+.order-table td{padding:7px 6px;border-bottom:0.5px solid #f0f0f0;vertical-align:middle;}
+.prod-table{width:100%;border-collapse:collapse;font-size:11px;}
+.prod-table th{background:#f5f5f5;padding:6px;text-align:left;font-size:10px;color:#555;border-bottom:1px solid #eee;}
+.prod-table td{padding:6px;border-bottom:0.5px solid #f0f0f0;vertical-align:middle;}
+.deliv-info{background:#fff8e1;border-radius:6px;padding:10px;margin-bottom:10px;font-size:12px;color:#7a5c00;font-weight:700;}
+
+.rstep{font-size:11px;color:#444;padding:4px 0;border-bottom:0.5px solid #f0f0f0;line-height:1.5;}
+.rstep b{color:#e63946;}
+
+.savat-item{background:#fff;border-radius:8px;padding:9px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;border:1px solid #eee;}
+.savat-total{background:#e63946;border-radius:8px;padding:12px;margin-top:8px;text-align:center;}
+.savat-total p{color:#fff;font-size:13px;margin-bottom:6px;}
+.savat-total button{background:#ffd60a;color:#222;border:none;padding:8px 24px;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer;}
+
+.order-form{background:#fff;border-radius:8px;border:1px solid #eee;padding:14px;margin-top:12px;text-align:left;}
+.order-form h3{font-size:13px;font-weight:700;color:#222;margin-bottom:8px;border-bottom:1px solid #eee;padding-bottom:4px;}
+.form-grp{margin-bottom:8px;}
+.form-grp label{display:block;font-size:11px;color:#555;margin-bottom:2px;font-weight:700;}
+.form-grp input, .form-grp select{width:100%;border:1px solid #ddd;border-radius:5px;padding:7px 9px;font-size:12px;outline:none;}
+.form-grp input:focus{border-color:#e63946;}
+.form-submit{width:100%;background:#22c55e;color:#fff;border:none;padding:8px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;margin-top:6px;}
+</style>
+
+<!-- Login / Auth Modal (Eń birinshi kórinetuǵın ayna) -->
+<div class="auth-overlay" id="authScreen">
+  <div class="auth-box">
+    <h2>108•Market'ke kiriw</h2>
+    <p>Sistemadan paydalanıw ushın Gmail hám parolińizdi kiritiriń.</p>
+    <div class="err-msg" id="authError">Qáte: Email tekstinde álbette '@gmail.com' bolıwı shart!</div>
+    
+    <div class="form-grp" style="text-align:left; margin-bottom:10px;">
+      <label>Gmail pochtańız</label>
+      <input type="text" id="authEmail" placeholder="Mısalı: kuryer@gmail.com" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px; font-size:13px; outline:none;">
+    </div>
+    <div class="form-grp" style="text-align:left; margin-bottom:16px;">
+      <label>Parol</label>
+      <input type="password" id="authPass" placeholder="••••••••" style="width:100%; padding:8px; border:1px solid #ddd; border-radius:5px; font-size:13px; outline:none;">
+    </div>
+    
+    <button onclick="handleLogin()" style="width:100%; background:#e63946; color:#fff; border:none; padding:9px; border-radius:6px; font-size:13px; font-weight:700; cursor:pointer;">Kiriw</button>
+  </div>
+</div>
+
+<div class="promo">Bugun 50 000 sumnan joqarı satıp alıwlarda jetkizip beriw biypul! Erteńge jańa aksiyalar!</div>
+<div class="header">
+  <div class="header-top">
+    <span><i class="ti ti-map-pin" style="font-size:12px;"></i> Nókis qalası, Qaraqalpaqstan</span>
+    <span><i class="ti ti-phone" style="font-size:12px;"></i> +998 61 222-10-08</span>
+  </div>
+  <div class="header-main">
+    <div class="logo">108<b>•</b>Market</div>
+    <div class="search-bar">
+      <input type="text" id="srch" placeholder="Ónim izlew...">
+      <button onclick="doSearch()"><i class="ti ti-search"></i></button>
+    </div>
+    <div class="hicons">
+      <button class="hbtn" onclick="go('savat')"><i class="ti ti-shopping-cart"></i><span>Sebet<span class="cbadge" id="ccount">0</span></span></button>
+      <button class="hbtn" onclick="go('aksiya')"><i class="ti ti-tag"></i><span>Aksiya</span></button>
+    </div>
+  </div>
+</div>
+<div class="nav">
+  <button class="nb on" id="nb-home" onclick="go('home')">Bas bet</button>
+  <button class="nb" id="nb-gosh" onclick="goCat('gosh','Gósh & Balıq','🥩')">Gósh & Balıq</button>
+  <button class="nb" id="nb-sut" onclick="goCat('sut','Sút ónimleri','🥛')">Sút ónimleri</button>
+  <button class="nb" id="nb-miywe" onclick="goCat('miywe','Miywe ónimleri','🍎')">Miywe ónimleri</button>
+  <button class="nb" id="nb-nan" onclick="goCat('nan','Nan & Un ónimleri','🍞')">Nan & Unlı</button>
+  <button class="nb" id="nb-ishimlik" onclick="goCat('ishimlik','Ishimlikler','🥤')">Ishimlikler</button>
+  <button class="nb" id="nb-ximiya" onclick="goCat('ximiya','Úy ximiyası','🧹')">Úy ximiyası</button>
+  <button class="nb" id="nb-tatli" onclick="goCat('tatli','Tattı nárseler','🍫')">Tattı nárseler</button>
+  <button class="nb" id="nb-balalar" onclick="goCat('balalar','Balalar ushın','🧸')">Balalar</button>
+  <button class="nb" id="nb-aksiya" onclick="go('aksiya')">Aksiyalar</button>
+  <button class="nb" id="nb-reyting" onclick="go('reyting')">Reyting</button>
+  <button class="nb" id="nb-kuzatuv" onclick="go('kuzatuv')">Buyırtpa</button>
+  <button class="nb" id="nb-resept" onclick="go('resept')">Reseptler</button>
+  <button class="nb" id="nb-savat" onclick="go('savat')">Sebet</button>
+  <button class="nb" id="nb-admin" onclick="openAdmin()" style="background:#ffd60a;color:#7a5c00;font-weight:700;">⚙️ Admin</button>
+</div>
+
+<div class="pg on" id="pg-home">
+  <div class="banner">
+    <div><h2>Jańa ónimler keldi!</h2><p>Eń sapalı azıq-awqat ónimleri<br>eń qolaylı bahada — tek 108-Market'ta</p><button class="bnr-btn" onclick="go('aksiya')">Aksiyalar</button></div>
+    <div style="font-size:56px;">🛒</div>
+  </div>
+  <div class="stitle"><em>|</em> Kategoriyalar</div>
+  <div class="cats">
+    <div class="ccat" onclick="goCat('gosh','Gósh ónimleri','🥩')"><i class="ti ti-meat"></i><p>Gósh & Balıq</p></div>
+    <div class="ccat" onclick="goCat('sut','Sút ónimleri','🥛')"><i class="ti ti-bottle"></i><p>Sút ónimleri</p></div>
+    <div class="ccat" onclick="goCat('miywe','Miywe ónimleri','🍎')"><i class="ti ti-apple"></i><p>Miywe ónimleri</p></div>
+    <div class="ccat" onclick="goCat('nan','Nan & Un ónimleri','🍞')"><i class="ti ti-bread"></i><p>Nan & Unlı</p></div>
+    <div class="ccat" onclick="goCat('ishimlik','Ishimlikler','🥤')"><i class="ti ti-coffee"></i><p>Ishimlikler</p></div>
+    <div class="ccat" onclick="goCat('tatli','Konfet ónimleri','🍫')"><i class="ti ti-candy"></i><p>Tattı nárseler</p></div>
+    <div class="ccat" onclick="goCat('ximiya','Úy ximiyası','🧹')"><i class="ti ti-spray"></i><p>Úy ximiyası</p></div>
+    <div class="ccat" onclick="goCat('balalar','Balalar ushın','🧸')"><i class="ti ti-baby-carriage"></i><p>Balalar</p></div>
+    <div class="ccat" onclick="go('aksiya')"><i class="ti ti-tag"></i><p>Arzan baha</p></div>
+  </div>
+  <div class="stitle"><em>|</em> Belgili ónimler</div>
+  <div id="home-prods" class="prods"></div>
+  <div class="feats">
+    <div class="feat"><i class="ti ti-truck-delivery"></i><p>Tez jetkiziw</p><small>2-3 saat ishinde</small></div>
+    <div class="feat"><i class="ti ti-shield-check"></i><p>Sapa kepilligi</p><small>Tek sapalı ónimler</small></div>
+    <div class="feat"><i class="ti ti-refresh"></i><p>Qaytarıp alıw</p><small>3 kún ishinde</small></div>
+    <div class="feat"><i class="ti ti-credit-card"></i><p>Onlayn tólew</p><small>Karta & naq pul</small></div>
+  </div>
+</div>
+
+<div class="pg" id="pg-cat">
+  <button class="backbtn" onclick="go('home')">← Artqa</button>
+  <div class="stitle" id="cat-title"></div>
+  <div id="cat-prods" class="prods"></div>
+</div>
+
+<div class="pg" id="pg-search">
+  <button class="backbtn" onclick="go('home')">← Artqa</button>
+  <div class="stitle" id="srch-title">Izlew nátiyjesi</div>
+  <div id="srch-prods" class="prods"></div>
+</div>
+
+<div class="pg" id="pg-aksiya">
+  <div class="stitle"><em>|</em> Bugungi aksiyalar</div>
+  <div class="aksiya-grid">
+    <div class="acard"><div class="atop"><span>-30%</span><span class="atimer" id="at1"></span></div><div class="abody"><div class="aemoji">🥛</div><div class="aname">Sút 3.5% maylılıqta, 1L</div><div class="aprice"><span class="anew">7 000</span><span class="aold">10 000</span><span class="apct">-30%</span></div><button class="abtn" onclick="addCart({id:101,name:'Sút 3.5%',price:7000,emoji:'🥛'})">+ Sebetke</button></div></div>
+    <div class="acard"><div class="atop"><span>-25%</span><span class="atimer" id="at2"></span></div><div class="abody"><div class="aemoji">🍗</div><div class="aname">Tawıq góshi, 1kg</div><div class="aprice"><span class="anew">24 000</span><span class="aold">32 000</span><span class="apct">-25%</span></div><button class="abtn" onclick="addCart({id:102,name:'Tawıq góshi',price:24000,emoji:'🍗'})">+ Sebetke</button></div></div>
+    <div class="acard"><div class="atop"><span>-40%</span><span class="atimer" id="at3"></span></div><div class="abody"><div class="aemoji">🧈</div><div class="aname">Sarımay 72.5%, 200g</div><div class="aprice"><span class="anew">8 400</span><span class="aold">14 000</span><span class="apct">-40%</span></div><button class="abtn" onclick="addCart({id:103,name:'Sarımay',price:8400,emoji:'🧈'})">+ Sebetke</button></div></div>
+    <div class="acard"><div class="atop"><span>-20%</span><span class="atimer" id="at4"></span></div><div class="abody"><div class="aemoji">🍅</div><div class="aname">Pomidor, 1kg</div><div class="aprice"><span class="anew">4 800</span><span class="aold">6 000</span><span class="apct">-20%</span></div><button class="abtn" onclick="addCart({id:104,name:'Pomidor',price:4800,emoji:'🍅'})">+ Sebetke</button></div></div>
+  </div>
+  <div style="background:#fff;border-radius:8px;border:1px solid #eee;padding:10px;text-align:center;font-size:12px;color:#888;">Erteńge jańa aksiyalar jańalanadı!</div>
+</div>
+
+<div class="pg" id="pg-reyting">
+  <div class="stitle"><em>|</em> Ónimlerge baha beriw</div>
+  <div class="revlist" id="rev-list"></div>
+</div>
+
+<div class="pg" id="pg-kuzatuv">
+  <div class="stitle"><em>|</em> Buyırtpańızdı gúzetiń</div>
+  <div class="tform">
+    <div class="tinrow">
+      <input type="text" id="oinput" placeholder="Buyırtpa nomeri: 108-001, 108-002, 108-003">
+      <button onclick="trackOrder()">Izlew</button>
+    </div>
+    <div style="font-size:10px;color:#aaa;">Mısallı: 108-001</div>
+  </div>
+  <div id="track-res"></div>
+</div>
+
+<div class="pg" id="pg-resept">
+  <div id="res-home">
+    <div class="stitle"><em>|</em> Reseptler — ónimlerden taam</div>
+    <div class="rgrid" id="res-grid"></div>
+  </div>
+  <div id="res-det" style="display:none;"></div>
+</div>
+
+<div class="pg" id="pg-savat">
+  <div class="stitle"><em>|</em> Meniń sebetim</div>
+  <div id="savat-body"></div>
+  <div id="checkout-form-container"></div>
+</div>
+
+<!-- ===== ADMIN PANEL ===== -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-wrap">
+    <div class="admin-header">
+      <h2>⚙️ 108•Market Admin Panel</h2>
+      <button class="admin-close" onclick="closeAdmin()">✕ Jabıw</button>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="admin-login" id="adminLogin">
+      <div style="font-size:40px;margin-bottom:10px;">🔐</div>
+      <h3 style="font-size:15px;color:#222;margin-bottom:6px;">Admin Kiris</h3>
+      <p style="font-size:11px;color:#888;margin-bottom:16px;">Paroldı kiriting</p>
+      <div style="max-width:260px;margin:0 auto;">
+        <input type="password" id="adminPassInput" placeholder="Admin paroli" style="width:100%;border:1px solid #ddd;border-radius:6px;padding:9px;font-size:13px;outline:none;margin-bottom:8px;">
+        <div id="adminPassErr" style="color:#e63946;font-size:11px;margin-bottom:8px;display:none;">Noto'g'ri parol!</div>
+        <button onclick="checkAdminPass()" style="width:100%;background:#e63946;color:#fff;border:none;border-radius:6px;padding:9px;font-size:13px;font-weight:700;cursor:pointer;">Kiriw</button>
+        <p style="font-size:10px;color:#aaa;margin-top:8px;">Parol: <b>admin108</b></p>
+      </div>
+    </div>
+
+    <!-- Admin Main Body -->
+    <div class="admin-body" id="adminMain" style="display:none;">
+      <div class="admin-tabs">
+        <button class="atab on" onclick="switchTab('stat')">📊 Statistika</button>
+        <button class="atab" onclick="switchTab('orders')">📦 Buyurtmalar</button>
+        <button class="atab" onclick="switchTab('delivery')">🚚 Dostavka</button>
+        <button class="atab" onclick="switchTab('products')">🛍️ Mahsulotlar</button>
+      </div>
+
+      <!-- STATISTIKA -->
+      <div id="tab-stat">
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="abox" style="margin-top:10px;">
+          <h3>📋 So'nggi buyurtmalar</h3>
+          <div id="recentOrdersAdmin"></div>
+        </div>
+      </div>
+
+      <!-- BUYURTMALAR -->
+      <div id="tab-orders" style="display:none;">
+        <div class="abox">
+          <h3>📦 Barcha buyurtmalar</h3>
+          <div style="overflow-x:auto;">
+            <table class="order-table" id="ordersTable">
+              <thead><tr><th>№</th><th>Mijoz</th><th>Mahsulotlar</th><th>Summa</th><th>Status</th></tr></thead>
+              <tbody id="ordersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOSTAVKA SOZLAMALARI -->
+      <div id="tab-delivery" style="display:none;">
+        <div class="abox">
+          <h3>🚚 Dostavka Vaqti Sozlamalari</h3>
+          <div class="deliv-info" id="delivInfoBox"></div>
+          <div class="arow">
+            <label>Min. vaqt (minut)</label>
+            <input type="number" id="dMin" min="10" max="120" value="30">
+          </div>
+          <div class="arow">
+            <label>Max. vaqt (minut)</label>
+            <input type="number" id="dMax" min="15" max="180" value="60">
+          </div>
+          <div class="arow">
+            <label>Bepul dostavka dan</label>
+            <input type="number" id="dFree" min="0" value="50000">
+            <span style="font-size:11px;color:#888;">sum</span>
+          </div>
+          <div class="arow">
+            <label>Dostavka narxi</label>
+            <input type="number" id="dPrice" min="0" value="5000">
+            <span style="font-size:11px;color:#888;">sum</span>
+          </div>
+          <div class="arow">
+            <label>Ish vaqti</label>
+            <input type="text" id="dOpen" value="08:00" style="max-width:70px;">
+            <span style="font-size:11px;color:#888;">dan</span>
+            <input type="text" id="dClose" value="22:00" style="max-width:70px;">
+            <span style="font-size:11px;color:#888;">gacha</span>
+          </div>
+          <div class="arow">
+            <label>Dostavka zonasi</label>
+            <select id="dZone">
+              <option>Nókis qalası (barlıq rayonlar)</option>
+              <option>Nókis qalası (merkez)</option>
+              <option>Nókis + atırapdaǵı</option>
+            </select>
+          </div>
+          <button class="asave" onclick="saveDelivery()">💾 Saqlaw</button>
+        </div>
+
+        <div class="abox">
+          <h3>📍 Dostavka Xaritasi — Rayon vaqtlari</h3>
+          <div id="zoneTable"></div>
+        </div>
+      </div>
+
+      <!-- MAHSULOTLAR -->
+      <div id="tab-products" style="display:none;">
+        <div class="abox">
+          <h3>➕ Jańa mahsulot qosıw</h3>
+          <div class="arow"><label>Emoji</label><input type="text" id="pEmoji" placeholder="🥛" style="max-width:60px;"></div>
+          <div class="arow"><label>Nomi</label><input type="text" id="pName" placeholder="Mahsulot nomi"></div>
+          <div class="arow"><label>Kategoriya</label>
+            <select id="pCat">
+              <option value="sut">Sút ónimleri</option>
+              <option value="gosh">Gósh & Balıq</option>
+              <option value="miywe">Miywe</option>
+              <option value="nan">Nan & Unlı</option>
+              <option value="ishimlik">Ishimlikler</option>
+              <option value="tatli">Tattı</option>
+              <option value="ximiya">Úy ximiyası</option>
+              <option value="balalar">Balalar</option>
+            </select>
+          </div>
+          <div class="arow"><label>Narxi (sum)</label><input type="number" id="pPrice" placeholder="15000"></div>
+          <div class="arow"><label>Eski narx (ixtiyoriy)</label><input type="number" id="pOld" placeholder="0"></div>
+          <div class="arow"><label>Badge</label><input type="text" id="pBadge" placeholder="JAŃA / -20% / XIT"></div>
+          <button class="asave" onclick="addProduct()">➕ Qosıw</button>
+        </div>
+        <div class="abox">
+          <h3>🛍️ Mahsulotlar ro'yxati (<span id="prodCount"></span>)</h3>
+          <div style="overflow-x:auto;"><table class="prod-table"><thead><tr><th>Emoji</th><th>Nomi</th><th>Kat.</th><th>Narxi</th><th>Badge</th><th>Amal</th></tr></thead><tbody id="prodBody"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Login funkciyası
+function handleLogin() {
+  const email = document.getElementById('authEmail').value.trim();
+  const pass = document.getElementById('authPass').value.trim();
+  const errEl = document.getElementById('authError');
+  
+  if (!email.toLowerCase().endsWith('@gmail.com') || pass.length < 4) {
+    errEl.style.display = 'block';
+    if(pass.length < 4 && email.toLowerCase().endsWith('@gmail.com')) {
+      errEl.textContent = 'Qáte: Parol keminde 4 belgiden ibarat bolıwı shart!';
+    } else {
+      errEl.textContent = "Qáte: Email formatı álbette '@gmail.com' bolıwı shart!";
+    }
+    return;
+  }
+  
+  // Eger tuwrı bolsa ekrandı jabamız
+  errEl.style.display = 'none';
+  document.getElementById('authScreen').style.display = 'none';
+}
+
+const allP=[
+  {id:1,cat:'sut',name:'Sút 3.5% maylılıqta, 1L',price:8500,old:10600,emoji:'🥛',badge:'-20%'},
+  {id:2,cat:'nan',name:'Bıday nanı, 400g',price:4200,emoji:'🍞'},
+  {id:3,cat:'sut',name:'Jumırtqa S1, 10 dana',price:18000,old:22000,emoji:'🥚',badge:'XIT'},
+  {id:4,cat:'miywe',name:'Pomidor, 1kg',price:6000,emoji:'🍅'},
+  {id:5,cat:'sut',name:'Sarı may 72.5%, 200g',price:12000,old:14100,emoji:'🧈',badge:'-15%'},
+  {id:6,cat:'gosh',name:'Tawıq góshi, 1kg',price:32000,emoji:'🍗'},
+  {id:7,cat:'ishimlik',name:'Alma shiresi, 1L',price:9500,emoji:'🧃',badge:'JAŃA'},
+  {id:8,cat:'tatli',name:'Shokolad Alpen Gold',price:11000,emoji:'🍫'},
+  {id:9,cat:'gosh',name:'Sıyır góshi, 1kg',price:55000,emoji:'🥩',badge:'SAPA'},
+  {id:10,cat:'miywe',name:'Alma, 1kg',price:7000,emoji:'🍎'},
+  {id:11,cat:'miywe',name:'Banan, 1kg',price:9000,emoji:'🍌'},
+  {id:12,cat:'nan',name:'Tort, 500g',price:15000,emoji:'🎂',badge:'JAŃA'},
+  {id:13,cat:'ishimlik',name:'Mineral suw, 1.5L',price:4000,emoji:'💧'},
+  {id:14,cat:'ishimlik',name:'Kola ishimligi, 1L',price:8000,emoji:'🥤'},
+  {id:15,cat:'ximiya',name:'Kir juwatuǵın poroshok, 2kg',price:22000,emoji:'🧺'},
+  {id:16,cat:'ximiya',name:'Idıs juwatuǵın, 500ml',price:7500,emoji:'🧴'},
+  {id:17,cat:'tatli',name:'Monpase, 200g',price:5500,emoji:'🍬'},
+  {id:18,cat:'tatli',name:'Pechene, 300g',price:8000,emoji:'🍪'},
+  {id:19,cat:'balalar',name:'Bala botqası, 200g',price:12000,emoji:'🍼',badge:'JAŃA'},
+  {id:20,cat:'balalar',name:'Bala shiresi, 200ml',price:6500,emoji:'🧃'},
+];
+
+let cart=[];
+let orderCounter = 3;
+
+function renderP(list,cid){
+  const el=document.getElementById(cid);
+  if(!list.length){el.innerHTML='<p style="color:#888;font-size:12px;padding:14px 0;">Ónimler tabılmadı.</p>';return;}
+  el.innerHTML=list.map(p=>`
+    <div class="pcard">
+      <div class="pimg">${p.emoji}</div>
+      <div class="pinf">
+        ${p.badge?`<div class="pbadge">${p.badge}</div>`:''}
+        <p>${p.name}</p>
+        <div style="display:flex;align-items:center;">
+          <span class="pprice">${p.price.toLocaleString()} sum</span>
+          ${p.old?`<span class="pold">${p.old.toLocaleString()}</span>`:''}
+        </div>
+        <button class="padd" onclick='addCart(${JSON.stringify(p)})'>+ Sebetke qosıw</button>
+      </div>
+    </div>`).join('');
+}
+
+function addCart(p){
+  cart.push(p);
+  document.getElementById('ccount').textContent=cart.length;
+}
+
+function go(name){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  const nb=document.getElementById('nb-'+name);
+  if(nb) nb.classList.add('on');
+  if(name==='savat') renderSavat();
+}
+
+function goCat(cat,label,emoji){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-cat').classList.add('on');
+  const nb=document.getElementById('nb-'+cat);
+  if(nb) nb.classList.add('on');
+  document.getElementById('cat-title').innerHTML=`<em>|</em> ${emoji} ${label}`;
+  renderP(allP.filter(p=>p.cat===cat),'cat-prods');
+}
+
+function doSearch(){
+  const q=document.getElementById('srch').value.toLowerCase().trim();
+  if(!q) return;
+  go('search');
+  document.getElementById('nb-home').classList.remove('on');
+  document.getElementById('srch-title').innerHTML=`<em>|</em> "${q}" boyınsha nátiyje`;
+  renderP(allP.filter(p=>p.name.toLowerCase().includes(q)),'srch-prods');
+}
+document.getElementById('srch').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+
+function renderSavat(){
+  const el=document.getElementById('savat-body');
+  const formEl=document.getElementById('checkout-form-container');
+  formEl.innerHTML = ''; 
+  
+  if(!cart.length){
+    el.innerHTML='<p style="color:#888;font-size:13px;padding:16px 0;text-align:center;">Sebetińiz bos.</p>';
+    return;
+  }
+  const tot=cart.reduce((s,p)=>s+p.price,0);
+  el.innerHTML=cart.map((p,i)=>`
+    <div class="savat-item">
+      <span style="font-size:26px;">${p.emoji}</span>
+      <div style="flex:1;"><p style="font-size:12px;color:#333;">${p.name}</p><p style="font-size:13px;font-weight:700;color:#e63946;">${p.price.toLocaleString()} sum</p></div>
+      <button onclick="removeCart(${i})" style="background:none;border:none;color:#e63946;cursor:pointer;font-size:18px;">&times;</button>
+    </div>`).join('')+
+  `<div class="savat-total"><p>Jemi: <strong>${tot.toLocaleString()} sum</strong></p><button onclick="showCheckoutForm()">Buyırtma beriw</button></div>`;
+}
+
+function showCheckoutForm(){
+  const formEl=document.getElementById('checkout-form-container');
+  formEl.innerHTML = `
+    <div class="order-form">
+      <h3>Jetkizip beriw maǵlıwmatları</h3>
+      <div class="form-grp">
+        <label>Atıńız hám Familiyańız *</label>
+        <input type="text" id="f-name" placeholder="Mısalı: Amanbay Jılqıbaev">
+      </div>
+      <div class="form-grp">
+        <label>Telefon nomeri *</label>
+        <input type="text" id="f-phone" placeholder="Mısalı: +998 91 333-22-11">
+      </div>
+      <div class="form-grp">
+        <label>Mánzilińiz (Adres) *</label>
+        <input type="text" id="f-address" placeholder="Mısalı: Nókis q., 23-mikrorayon, 12-úy, 4-bátil">
+      </div>
+      <div class="form-grp">
+        <label>Tólew túri</label>
+        <select id="f-pay">
+          <option value="Naq pul">Naq pul (kuryerge)</option>
+          <option value="Karta">Klik / Payme (Onlayn)</option>
+        </select>
+      </div>
+      <button class="form-submit" onclick="submitOrder()">Buyırtpanı tastıyıqlaw</button>
+    </div>
+  `;
+  window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+}
+
+function submitOrder(){
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const address = document.getElementById('f-address').value.trim();
+  
+  if(!name || !phone || !address){
+    alert('Iltimas, barlıq maydanlardı toldırıń!');
+    return;
+  }
+  
+  orderCounter++;
+  const newId = `108-00${orderCounter}`;
+  const tot=cart.reduce((s,p)=>s+p.price,0);
+  const itemsText = cart.map(p=>p.name.split(',')[0]).join(', ');
+  
+  // Taxminiy yetkazib berish vaqtini hisoblash
+  const now = new Date();
+  const arriveMin = new Date(now.getTime() + deliverySettings.min * 60000);
+  const arriveMax = new Date(now.getTime() + deliverySettings.max * 60000);
+  const fmt = d => d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
+  const deliveryFree = tot >= deliverySettings.freeFrom;
+  const deliveryCost = deliveryFree ? 'Biypul 🎉' : deliverySettings.price.toLocaleString() + ' sum';
+
+  orders[newId] = {
+    name: name,
+    items: itemsText,
+    total: tot.toLocaleString() + ' sum',
+    step: 1
+  };
+  
+  cart = [];
+  document.getElementById('ccount').textContent = 0;
+  
+  document.getElementById('savat-body').innerHTML = `
+    <div style="background:#fff;border-radius:8px;border:1px solid #eee;padding:20px;text-align:center;margin-top:10px;">
+      <span style="font-size:44px;">✅</span>
+      <h3 style="color:#22c55e;font-size:16px;margin:8px 0;">Buyırtpańız qabıl etildi!</h3>
+      <p style="font-size:13px;color:#333;margin-bottom:8px;">Buyırtpa nomerińiz: <strong style="color:#e63946;">${newId}</strong></p>
+
+      <!-- Dostavka vaqti bloki -->
+      <div style="background:linear-gradient(135deg,#fff8e1,#fff3cd);border:1.5px solid #ffd60a;border-radius:10px;padding:14px;margin:12px 0;text-align:left;">
+        <div style="font-size:13px;font-weight:700;color:#7a5c00;margin-bottom:8px;text-align:center;">🚚 Jetkiziw maǵlıwmatları</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <span style="font-size:20px;">⏱️</span>
+          <div>
+            <div style="font-size:11px;color:#888;">Taxminiy jetkiziw waqtı</div>
+            <div style="font-size:14px;font-weight:700;color:#e63946;">${deliverySettings.min}–${deliverySettings.max} minut</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <span style="font-size:20px;">🕐</span>
+          <div>
+            <div style="font-size:11px;color:#888;">Jetkiziw waqtı aralig'i</div>
+            <div style="font-size:13px;font-weight:700;color:#222;">${fmt(arriveMin)} – ${fmt(arriveMax)} arasında</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:7px;">
+          <span style="font-size:20px;">💰</span>
+          <div>
+            <div style="font-size:11px;color:#888;">Jetkiziw narxı</div>
+            <div style="font-size:13px;font-weight:700;color:${deliveryFree?'#22c55e':'#e63946'};">${deliveryCost}</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:20px;">📍</span>
+          <div>
+            <div style="font-size:11px;color:#888;">Mánzil</div>
+            <div style="font-size:12px;font-weight:700;color:#333;">${address}</div>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:11px;color:#888;margin-bottom:14px;">Buyırtpańızdı gúzetiw ushın tómendegi túymeni basıń.</p>
+      <button class="backbtn" onclick="document.getElementById('oinput').value='${newId}';go('kuzatuv');trackOrder();" style="margin-bottom:0;">📦 Buyırtpanı gúzetiw</button>
+    </div>
+  `;
+  document.getElementById('checkout-form-container').innerHTML = '';
+}
+
+function removeCart(i){cart.splice(i,1);document.getElementById('ccount').textContent=cart.length;renderSavat();}
+
+const ends=[Date.now()+3*3600000+24*60000,Date.now()+1*3600000+45*60000,Date.now()+5*3600000+12*60000,Date.now()+2*3600000+33*60000];
+function cd(e){const d=Math.max(0,e-Date.now());const h=Math.floor(d/3600000);const m=Math.floor((d%3600000)/60000);const s=Math.floor((d%60000)/1000);return(h?h+'s ':'')+m+'m '+s+'s';}
+function updateT(){['at1','at2','at3','at4'].forEach((id,i)=>{const el=document.getElementById(id);if(el)el.textContent=cd(ends[i]);});}
+updateT();setInterval(updateT,1000);
+
+const revP=[
+  {id:1,emoji:'🥛',name:'Sút 3.5% maylılıqta',price:'8 500 sum',rating:4,comments:['Júda dámli!','Sapası jaqsı']},
+  {id:2,emoji:'🍗',name:'Tawıq góshi',price:'32 000 sum',rating:5,comments:['Taza keldi','Súranıs etemen']},
+  {id:3,emoji:'🥚',name:'Jumırtqa S1',price:'18 000 sum',rating:3,comments:['Ortaşa sapada']},
+  {id:4,emoji:'🍞',name:'Bıday nanı',price:'4 200 sum',rating:5,comments:['Hár kúni alaman!']},
+];
+function renderStars(pid,r){return[1,2,3,4,5].map(i=>`<span class="star${i<=r?' on':''}" onclick="setR(${pid},${i})">★</span>`).join('');}
+function renderRev(){
+  document.getElementById('rev-list').innerHTML=revP.map(p=>`
+    <div class="rcard">
+      <div class="rheader"><div class="remoji">${p.emoji}</div>
+        <div class="rinfo"><div class="rname">${p.name}</div><div class="rprice">${p.price}</div>
+          <div class="stars" id="st-${p.id}">${renderStars(p.id,p.rating)}</div>
+          <span style="font-size:10px;color:#888;">${p.rating}/5 — ${p.comments.length} pıkır</span>
+        </div>
+      </div>
+      <div class="clist">${p.comments.map(c=>`<div class="citem"><strong>Alıwshı:</strong> ${c}</div>`).join('')}</div>
+      <div class="cinrow"><input type="text" id="ci-${p.id}" placeholder="Pikir qaldırıw..."><button onclick="addCom(${p.id})">Jiberiw</button></div>
+    </div>`).join('');
+}
+function setR(pid,v){const p=revP.find(x=>x.id===pid);if(p){p.rating=v;renderRev();}}
+function addCom(pid){const inp=document.getElementById('ci-'+pid);const v=inp.value.trim();if(!v)return;const p=revP.find(x=>x.id===pid);if(p){p.comments.push(v);inp.value='';renderRev();}}
+renderRev();
+
+const orders={'108-001':{name:'Azizbek J.',items:'Sút, Nan, Jumırtqa',total:'30 700 sum',step:3},'108-002':{name:'Maftuna X.',items:'Tawıq góshi, Pomidor',total:'38 000 sum',step:2},'108-003':{name:'Sardor Y.',items:'Shokolad, Sarımay',total:'22 000 sum',step:4}};
+const sLabels=[{l:'Buyırtpa qabıl etildi',s:'Sistemada dizimge alındı'},{l:'Tayarlanbaqta',s:'Aqpada jıynalmaqta'},{l:'Jolda keńlimde',s:'Kuryer jolǵa shıqtı'},{l:'Jetkizilip boldı',s:'Tabıslı qabıl etildi'}];
+function trackOrder(){
+  const num=document.getElementById('oinput').value.trim().toUpperCase();
+  const el=document.getElementById('track-res');
+  const o=orders[num];
+  if(!o){el.innerHTML='<div style="background:#fff;border-radius:8px;border:1px solid #eee;padding:12px;text-align:center;color:#e63946;font-size:12px;">Buyırtpa tabılmadı. Buyırtpa nomerin kiritiń (Mısalı: 108-001).</div>';return;}
+  let h=`<div style="background:#fff;border-radius:8px;border:1px solid #eee;padding:12px;">
+    <div style="font-size:13px;font-weight:700;margin-bottom:3px;">Buyırtpa: ${num} — ${o.name}</div>
+    <div style="font-size:11px;color:#888;margin-bottom:10px;">${o.items} — <strong style="color:#e63946;">${o.total}</strong></div>
+    <div class="tsteps">`;
+  sLabels.forEach((s,i)=>{
+    const done=i+1<o.step,cur=i+1===o.step,wait=i+1>o.step;
+    h+=`<div class="tstep"><div class="tdot ${done?'done':cur?'cur':'wait'}">${done?'✓':cur?'→':i+1}</div>
+      <div><div class="tlabel ${done?'done':cur?'cur':'wait'}">${s.l}</div><div class="tsub">${s.s}</div></div></div>
+      ${i<3?`<div class="tline ${done?'done':'wait'}"></div>`:''}`;
+  });
+  h+='</div></div>';
+  el.innerHTML=h;
+}
+
+const reseptlar=[
+  {id:1,emoji:'🥗',name:'Tawıq salatı',vaqt:'20 minut',q:'Ańsat',
+   ing:['Tawıq góshi — 300g','Pomidor — 2 dana','Badrıń — 1 dana','Mayonez — 2 qasıq','Tuz, bursh — tálapqa qaray'],
+   steps:['Tawıq góshin qaynatıp, maydalap tuwrań.','Pomidor hám badrıńdi kubik etip kesiń.','Hámmesin aralaştırıń.','Mayonez hám tuz qosıp, jaqsılap aralaştırıń.','10 minut suwıq jerde qaldırıń.']},
+  {id:2,emoji:'🍳',name:'Tawıq shorpatı',vaqt:'45 minut',q:'Ortaşa',
+   ing:['Tawıq — 1 kg','Piyaz — 2 dana','Sábzi — 2 dana','Kartoshka — 3 dana','Tuz, bursh — tálapqa qaray'],
+   steps:['Tawıqtı suwıq suwǵa salıp, qaynatıń.','Kóbiklerin alıp, piyaz hám sábzi qosıń.','30 minut qaynatıń.','Kartoshka salıp, taǵı 15 minut qaynatıń.','Tuz, kókisler qosıń.']},
+  {id:3,emoji:'🍞',name:'Úy nanı',vaqt:'2 saat',q:'Qıyın',
+   ing:['Un — 500g','Suw — 300ml','Ashıtqı — 7g','Tuz — 1 shay qasıq','Seken — 1 shay qasıq'],
+   steps:['Ashıtqını jıllı suwda eritiń.','Undı elekten ótkizip, tuz hám sheker qosıń.','Ashıtqı suwın qosıp, qamır iyleń.','1 saat tındırıp qoyıń.','200 gradusta, 30 minut pisiriń.']},
+  {id:4,emoji:'🥛',name:'Sút botqası',vaqt:'15 minut',q:'Ańsat',
+   ing:['Sút — 500ml','Gúrish — 100g','Sheker — 2 qasıq','Tuz — bir shımshım','Sarımay — 1 qasıq'],
+   steps:['Sútti qaynatıń.','Juwılǵan gúrishti salıń.','Báseń otda 10 minut pisiriń.','Sheker hám tuz qosıń.','Sarımay qosıp, ıdısqa quyıń.']},
+];
+function renderResGrid(){
+  document.getElementById('res-grid').innerHTML=reseptlar.map(r=>`
+    <div class="rescard" onclick="showRes(${r.id})">
+      <div class="resimg">${r.emoji}</div>
+      <div class="resinf"><div class="resname">${r.name}</div><div class="resmeta">${r.vaqt} • ${r.q}</div></div>
+    </div>`).join('');
+}
+renderResGrid();
+
+// ===== ADMIN PANEL JS =====
+let deliverySettings = {
+  min: 30, max: 60, freeFrom: 50000, price: 5000,
+  open: '08:00', close: '22:00', zone: 'Nókis qalası (barlıq rayonlar)'
+};
+
+const zoneData = [
+  {name:'Merkez (1-5 mikrorayon)', min:15, max:30},
+  {name:'Soltan Bóbek, Jańaqala', min:20, max:40},
+  {name:'Dostlık, Amirobod', min:25, max:45},
+  {name:'Shet rayonlar', min:40, max:70},
+  {name:'Aeroport atırapı', min:35, max:55},
+];
+
+const statusLabels = ['Qabıl etildi','Tayarlanbaqta','Jolda','Jetkizildi'];
+const statusClasses = ['s1','s2','s3','s4'];
+
+function openAdmin(){
+  document.getElementById('adminOverlay').classList.add('show');
+}
+function closeAdmin(){
+  document.getElementById('adminOverlay').classList.remove('show');
+}
+
+function checkAdminPass(){
+  const v = document.getElementById('adminPassInput').value;
+  if(v === 'admin108'){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminMain').style.display='block';
+    renderAdminStat();
+    renderOrdersTable();
+    renderDeliveryTab();
+    renderProductsTable();
+  } else {
+    document.getElementById('adminPassErr').style.display='block';
+  }
+}
+
+function switchTab(name){
+  ['stat','orders','delivery','products'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display = t===name?'block':'none';
+  });
+  document.querySelectorAll('.atab').forEach((btn,i)=>{
+    btn.classList.remove('on');
+  });
+  const idx = ['stat','orders','delivery','products'].indexOf(name);
+  document.querySelectorAll('.atab')[idx].classList.add('on');
+}
+
+function renderAdminStat(){
+  const total = Object.keys(orders).length;
+  const done = Object.values(orders).filter(o=>o.step===4).length;
+  const inWay = Object.values(orders).filter(o=>o.step===3).length;
+  const preparing = Object.values(orders).filter(o=>o.step===2).length;
+  const revenue = Object.values(orders).reduce((s,o)=>{
+    const n = parseInt((o.total||'0').replace(/[^0-9]/g,''));
+    return s + (isNaN(n)?0:n);
+  },0);
+  document.getElementById('statGrid').innerHTML = `
+    <div class="stat-card"><div class="num">${total}</div><div class="lbl">Jami buyurtmalar</div></div>
+    <div class="stat-card"><div class="num" style="color:#22c55e;">${done}</div><div class="lbl">Jetkizildi</div></div>
+    <div class="stat-card"><div class="num" style="color:#3b82f6;">${inWay}</div><div class="lbl">Jolda</div></div>
+    <div class="stat-card"><div class="num" style="color:#fbbf24;">${preparing}</div><div class="lbl">Tayarlanbaqta</div></div>
+    <div class="stat-card"><div class="num" style="color:#8b5cf6;">${allP.length}</div><div class="lbl">Mahsulotlar</div></div>
+    <div class="stat-card"><div class="num" style="font-size:14px;">${revenue.toLocaleString()}</div><div class="lbl">Jami tushum (sum)</div></div>
+  `;
+  const recent = Object.entries(orders).slice(-5).reverse();
+  document.getElementById('recentOrdersAdmin').innerHTML = recent.map(([id,o])=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid #f0f0f0;font-size:11px;">
+      <span style="font-weight:700;color:#e63946;">${id}</span>
+      <span style="color:#333;flex:1;padding:0 8px;">${o.name}</span>
+      <span style="color:#888;">${o.total}</span>
+      <span class="astatus ${statusClasses[o.step-1]}" style="margin-left:8px;padding:3px 8px;border-radius:4px;">
+        ${statusLabels[o.step-1]}
+      </span>
+    </div>`).join('');
+}
+
+function renderOrdersTable(){
+  document.getElementById('ordersBody').innerHTML = Object.entries(orders).map(([id,o])=>`
+    <tr>
+      <td style="font-weight:700;color:#e63946;">${id}</td>
+      <td>${o.name}</td>
+      <td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${o.items}</td>
+      <td style="font-weight:700;">${o.total}</td>
+      <td>
+        <select onchange="changeOrderStatus('${id}',this.value)" style="border:1px solid #ddd;border-radius:4px;padding:3px 5px;font-size:10px;font-weight:700;background:${['#eee','#ffd60a','#3b82f6','#22c55e'][o.step-1]};color:${o.step===1?'#555':o.step===2?'#7a5c00':'#fff'};">
+          ${statusLabels.map((l,i)=>`<option value="${i+1}" ${o.step===i+1?'selected':''}>${l}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`).join('');
+}
+
+function changeOrderStatus(id, val){
+  orders[id].step = parseInt(val);
+  renderAdminStat();
+  renderOrdersTable();
+}
+
+function renderDeliveryTab(){
+  document.getElementById('dMin').value = deliverySettings.min;
+  document.getElementById('dMax').value = deliverySettings.max;
+  document.getElementById('dFree').value = deliverySettings.freeFrom;
+  document.getElementById('dPrice').value = deliverySettings.price;
+  document.getElementById('dOpen').value = deliverySettings.open;
+  document.getElementById('dClose').value = deliverySettings.close;
+  document.getElementById('delivInfoBox').innerHTML =
+    `🚚 Hozirgi sozlama: <b>${deliverySettings.min}–${deliverySettings.max} minut</b> | Bepul: ${deliverySettings.freeFrom.toLocaleString()} sumdan | Narxi: ${deliverySettings.price.toLocaleString()} sum | Vaqt: ${deliverySettings.open}–${deliverySettings.close}`;
+  document.getElementById('zoneTable').innerHTML = `
+    <table style="width:100%;border-collapse:collapse;font-size:11px;">
+      <thead><tr style="background:#f5f5f5;"><th style="padding:6px;text-align:left;">Rayon</th><th style="padding:6px;">Min</th><th style="padding:6px;">Max</th></tr></thead>
+      <tbody>${zoneData.map(z=>`
+        <tr style="border-bottom:0.5px solid #f0f0f0;">
+          <td style="padding:6px;">${z.name}</td>
+          <td style="padding:6px;text-align:center;font-weight:700;color:#e63946;">${z.min} min</td>
+          <td style="padding:6px;text-align:center;font-weight:700;color:#3b82f6;">${z.max} min</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>`;
+}
+
+function saveDelivery(){
+  deliverySettings.min = parseInt(document.getElementById('dMin').value)||30;
+  deliverySettings.max = parseInt(document.getElementById('dMax').value)||60;
+  deliverySettings.freeFrom = parseInt(document.getElementById('dFree').value)||50000;
+  deliverySettings.price = parseInt(document.getElementById('dPrice').value)||5000;
+  deliverySettings.open = document.getElementById('dOpen').value||'08:00';
+  deliverySettings.close = document.getElementById('dClose').value||'22:00';
+  deliverySettings.zone = document.getElementById('dZone').value;
+  renderDeliveryTab();
+  // Update homepage delivery text
+  const feat = document.querySelector('.feat small');
+  if(feat) feat.textContent = `${deliverySettings.min}–${deliverySettings.max} minut ishinde`;
+  alert(`✅ Saqlandı!\nDostavka vaqti: ${deliverySettings.min}–${deliverySettings.max} minut\nBepul: ${deliverySettings.freeFrom.toLocaleString()} sumdan`);
+}
+
+function renderProductsTable(){
+  document.getElementById('prodCount').textContent = allP.length;
+  document.getElementById('prodBody').innerHTML = allP.map((p,i)=>`
+    <tr>
+      <td style="font-size:20px;">${p.emoji}</td>
+      <td style="font-size:11px;max-width:120px;">${p.name}</td>
+      <td><span style="background:#f0f0f0;border-radius:4px;padding:2px 6px;font-size:10px;">${p.cat}</span></td>
+      <td style="font-weight:700;color:#e63946;">${p.price.toLocaleString()}</td>
+      <td>${p.badge?`<span style="background:#ffd60a;color:#7a5c00;font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;">${p.badge}</span>`:'-'}</td>
+      <td><button class="adel" onclick="deleteProduct(${p.id})">🗑️</button></td>
+    </tr>`).join('');
+}
+
+function addProduct(){
+  const emoji = document.getElementById('pEmoji').value.trim()||'📦';
+  const name = document.getElementById('pName').value.trim();
+  const cat = document.getElementById('pCat').value;
+  const price = parseInt(document.getElementById('pPrice').value)||0;
+  const old = parseInt(document.getElementById('pOld').value)||0;
+  const badge = document.getElementById('pBadge').value.trim();
+  if(!name||!price){alert('Nom va narxni kiriting!');return;}
+  const newId = Math.max(...allP.map(p=>p.id))+1;
+  const newP = {id:newId,cat,name,price,emoji};
+  if(old>0) newP.old=old;
+  if(badge) newP.badge=badge;
+  allP.push(newP);
+  ['pEmoji','pName','pPrice','pOld','pBadge'].forEach(id=>document.getElementById(id).value='');
+  renderProductsTable();
+  renderAdminStat();
+  renderP(allP.slice(0,8),'home-prods');
+  alert(`✅ "${name}" mahsulot qo'shildi!`);
+}
+
+function deleteProduct(id){
+  const p = allP.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm(`"${p.name}" mahsulotni o'chirasizmi?`)) return;
+  const idx = allP.findIndex(x=>x.id===id);
+  allP.splice(idx,1);
+  renderProductsTable();
+  renderAdminStat();
+  renderP(allP.slice(0,8),'home-prods');
+}
+
+// Update homepage delivery time from settings
+document.addEventListener('DOMContentLoaded', ()=>{
+  const feats = document.querySelectorAll('.feat');
+  feats.forEach(f=>{
+    if(f.querySelector('small') && f.querySelector('small').textContent.includes('saat')){
+      f.querySelector('small').textContent = `${deliverySettings.min}–${deliverySettings.max} minut ishinde`;
+    }
+  });
+});
+
+function showRes(id){
+  const r=reseptlar.find(x=>x.id===id);
+  document.getElementById('res-home').style.display='none';
+  const d=document.getElementById('res-det');
+  d.style.display='block';
+  d.innerHTML=`<button class="backbtn" onclick="hideRes()">← Artqa</button>
+    <div class="resdet">
+      <div style="font-size:44px;text-align:center;margin-bottom:6px;">${r.emoji}</div>
+      <div class="restitle">${r.name}</div>
+      <div style="font-size:10px;color:#888;margin-bottom:10px;">${r.vaqt} • ${r.q}</div>
+      <div class="stitle"><em>|</em> Ingredientler</div>
+      ${r.ing.map((ing,i)=>`<div class="ingrow"><input type="checkbox" class="ingchk" id="i${id}-${i}"><label for="i${id}-${i}" style="cursor:pointer;">${ing}</label></div>`).join('')}
+      <div class="stitle" style="margin-top:10px;"><em>|</em> Tayarlaw basqıshları</div>
+      ${r.steps.map((s,i)=>`<div class="rstep"><b>${i+1}.</b> ${s}</div>`).join('')}
+    </div>`;
+}
+function hideRes(){document.getElementById('res-home').style.display='block';document.getElementById('res-det').style.display='none';}
+
+renderP(allP.slice(0,8),'home-prods');
+</script>
